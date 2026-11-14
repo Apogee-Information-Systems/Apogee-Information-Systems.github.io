@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PageSpeed Watcher: Laravel 13, route discovery, and run-tests — Apogee on GitHub</title>
+  <meta name="description" content="What we shipped in the PageSpeed Watcher Laravel package: Laravel 11–13 CI, retries, route discovery, watcher:run-tests, richer metrics, and JSON CLI output." />
+  <meta name="theme-color" content="#ff6633" />
+  <meta name="author" content="Apogee Information Systems" />
+  <link rel="canonical" href="https://apogee-information-systems.github.io/blog-pagespeed-watcher-laravel-13-discovery-and-run-tests.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://apogee-information-systems.github.io/blog-pagespeed-watcher-laravel-13-discovery-and-run-tests.html" />
+  <meta property="og:title" content="PageSpeed Watcher: Laravel 13, route discovery, and run-tests — Apogee on GitHub" />
+  <meta property="og:description" content="What we shipped in the PageSpeed Watcher Laravel package: Laravel 11–13 CI, retries, route discovery, watcher:run-tests, richer metrics, and JSON CLI output." />
+  <meta property="og:site_name" content="Apogee Information Systems" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="PageSpeed Watcher: Laravel 13, route discovery, and run-tests — Apogee on GitHub" />
+  <meta name="twitter:description" content="What we shipped in the PageSpeed Watcher Laravel package: Laravel 11–13 CI, retries, route discovery, watcher:run-tests, richer metrics, and JSON CLI output." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Victor+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    var _paq = window._paq = window._paq || [];
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="https://analytics.apogee.gr/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '11']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-nav">
+    <a class="nav-brand" href="index.html" aria-label="Apogee home">
+      <img src="Apogee_logo_2025_gr_2x1.png" alt="Apogee" width="280" height="140" />
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links" role="navigation" aria-label="Main">
+      <li><a class="nav-link" href="index.html">Home</a></li>
+      <li><a class="nav-link" href="pagespeed-watcher.html">PageSpeed Watcher</a></li>
+      <li><a class="nav-link" href="website-404-redirects.html">404 Redirects</a></li>
+      <li><a class="nav-link" href="core-web-vitals-checklists.html">CWV</a></li>
+      <li><a class="nav-link is-active" href="blog.html" aria-current="page">Blog</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <p class="section-kicker post-date">14 Nov 2026</p>
+        <h1 class="h-xl">
+          <span class="accent-bar" aria-hidden="true"></span>
+          <span class="title-text">PageSpeed Watcher: Laravel 13 support, route discovery, and watcher:run-tests</span>
+        </h1>
+        <p class="post-subtitle">A practical package update for teams that already run PSI from Laravel and need the next layer of scheduling and discovery.</p>
+
+        <div class="split post-split">
+          <article class="post-article">
+          <p class="body-copy post-lede">
+            We open-sourced <a class="inline-link" href="pagespeed-watcher.html">PageSpeed Watcher</a> so Laravel apps could run Google PageSpeed Insights on a schedule, store results, and see API usage without rebuilding the same client every time. That first release was deliberately narrow. This update fills the gaps we kept hitting ourselves: support for current Laravel majors, a real batch runner for stored pages, route-based page discovery, retries that honour the config you already publish, and metrics the schema already expected.
+          </p>
+
+          <section class="post-section">
+            <p class="col-label">// What changed on main</p>
+            <div class="content-panel">
+              <p class="body-copy">
+                The package now declares Illuminate components for Laravel <strong>11</strong>, <strong>12</strong>, and <strong>13</strong> (PHP 8.2+; Laravel 13 needs PHP 8.3+). CI runs a matrix across those combinations so we are not guessing when a new Illuminate release lands. We also require <code>illuminate/database</code> and <code>illuminate/cache</code> explicitly, and dropped unused Symfony crawler dependencies that were never part of the route-discovery path.
+              </p>
+              <p class="body-copy">
+                On the operational side, config keys that already existed for retries now drive behaviour. Transient PSI failures (429, 5xx, connection errors) retry with exponential backoff from <code>PSI_RETRY_ATTEMPTS</code> and <code>PSI_RETRY_DELAY</code>. <code>extractCoreMetrics()</code> now includes Total Blocking Time and Speed Index, matching the columns already present on <code>watcher_test_results</code>.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// New commands</p>
+            <div class="content-panel">
+              <h2 class="h-section">watcher:discover-routes</h2>
+              <p class="body-copy">
+                Scans Laravel GET routes without path parameters, applies include/exclude patterns from config, and syncs rows into <code>watcher_pages</code>. This is package-scoped discovery from your application routes, not sitemap crawling of external client sites (that remains an <a class="inline-link" href="https://apogeewatcher.com/" target="_blank" rel="noopener">Apogee Watcher</a> concern).
+              </p>
+              <h2 class="h-section" style="margin-top: 20px;">watcher:run-tests</h2>
+              <p class="body-copy">
+                Loads active pages, runs PSI for mobile, desktop, or both, and stores results. Options include <code>--pages=all</code> or comma-separated IDs, plus <code>--json</code> for scripting. The README now includes a Laravel Scheduler example keyed to <code>DAILY_TEST_TIME</code>.
+              </p>
+              <p class="body-copy">
+                Existing commands gained <code>--json</code> as well: <code>watcher:test-page</code>, <code>watcher:usage</code>, <code>watcher:discover-routes</code>, and <code>watcher:run-tests</code>.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Install or update</p>
+            <pre class="code-block"><code>composer require apogee/laravel-pagespeed-watcher:dev-main
+
+php artisan vendor:publish --tag=watcher-config
+php artisan vendor:publish --tag=watcher-migrations
+php artisan migrate
+
+php artisan watcher:discover-routes
+php artisan watcher:run-tests --strategy=both
+php artisan watcher:usage --json</code></pre>
+            <div class="content-panel">
+              <p class="body-copy">
+                If you already had the package pinned to an older <code>dev-main</code> commit, run <code>composer update apogee/laravel-pagespeed-watcher</code>. The release that carries these changes is commit <code>f274630</code> on the public repository.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Package versus SaaS</p>
+            <div class="content-panel">
+              <p class="body-copy">
+                This remains a single-app Laravel package. Multi-tenant organisations, external-site sitemap discovery, budgets, alerts, and white-label PDF reports stay in Apogee Watcher. The SaaS consumes the same Composer package from GitHub; agency product features do not live in this repository.
+              </p>
+              <p class="body-copy">
+                Background on why we published the package in the first place: <a class="inline-link" href="blog-open-sourcing-pagespeed-watcher.html">Open-sourcing PageSpeed Watcher</a>.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Links</p>
+            <div class="content-panel">
+              <ul class="feature-list">
+                <li><strong>Package:</strong> <a class="inline-link" href="https://github.com/Apogee-Information-Systems/pagespeed-watcher" target="_blank" rel="noopener">Apogee-Information-Systems / pagespeed-watcher</a></li>
+                <li><strong>Commit:</strong> <a class="inline-link" href="https://github.com/Apogee-Information-Systems/pagespeed-watcher/commit/f274630565a6572e3785f314c32cbe24a83ba435" target="_blank" rel="noopener">f274630</a></li>
+                <li><strong>Overview:</strong> <a class="inline-link" href="pagespeed-watcher.html">Apogee on GitHub — PageSpeed Watcher</a></li>
+                <li><strong>Apogee on GitHub:</strong> <a class="inline-link" href="index.html">apogee-information-systems.github.io</a></li>
+                <li><strong>Agency platform:</strong> <a class="inline-link" href="https://apogeewatcher.com/" target="_blank" rel="noopener">apogeewatcher.com</a></li>
+              </ul>
+              <p class="body-copy">
+                Issues and pull requests are welcome, especially from teams scheduling tests across more than one environment.
+              </p>
+            </div>
+          </section>
+          </article>
+
+          <aside class="col-stack post-sidebar">
+            <div class="sidebar-section">
+              <p class="col-label">// Open source package</p>
+              <article class="pt product sidebar-product">
+                <p class="pt-idx">01</p>
+                <h3>
+                  <a class="announcement-title" href="pagespeed-watcher.html">PageSpeed Watcher</a>
+                </h3>
+                <p class="repo-path">Apogee-Information-Systems / pagespeed-watcher</p>
+                <p>Open-source Laravel package for scheduled Google PageSpeed Insights checks, persisted results, and API usage tracking.</p>
+                <div class="btn-row">
+                  <a class="btn-secondary" href="pagespeed-watcher.html">Package overview</a>
+                  <a class="btn-secondary" href="https://github.com/Apogee-Information-Systems/pagespeed-watcher" target="_blank" rel="noopener">View on GitHub</a>
+                </div>
+              </article>
+            </div>
+          </aside>
+        </div>
+
+        <p class="site-foot">
+          APOGEE INFORMATION SYSTEMS ·
+          <a class="inline-link" href="https://apogee.gr/" target="_blank" rel="noopener">Greece</a> ·
+          <a class="inline-link" href="https://apogee.lu/">Luxembourg</a> ·
+          <a class="inline-link" href="https://github.com/Apogee-Information-Systems" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <script src="nav.js" defer></script>
+  <script src="copy-code.js" defer></script>
+</body>
+</html>
