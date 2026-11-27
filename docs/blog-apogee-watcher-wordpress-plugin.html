@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A WordPress plugin for Apogee Watcher — Apogee on GitHub</title>
+  <meta name="description" content="Official WordPress plugin for Apogee Watcher: Core Web Vitals in wp-admin, device pairing, tracked pages, Run test, and self-hosted updates without a Google API key in WordPress." />
+  <meta name="theme-color" content="#ff6633" />
+  <meta name="author" content="Apogee Information Systems" />
+  <link rel="canonical" href="https://apogee-information-systems.github.io/blog-apogee-watcher-wordpress-plugin.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://apogee-information-systems.github.io/blog-apogee-watcher-wordpress-plugin.html" />
+  <meta property="og:title" content="A WordPress plugin for Apogee Watcher — Apogee on GitHub" />
+  <meta property="og:description" content="Official WordPress plugin for Apogee Watcher: scores and alerts in wp-admin, device pairing, tracked pages, no Google API key in WordPress." />
+  <meta property="og:site_name" content="Apogee Information Systems" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="A WordPress plugin for Apogee Watcher — Apogee on GitHub" />
+  <meta name="twitter:description" content="Official WordPress plugin for Apogee Watcher: scores and alerts in wp-admin, device pairing, tracked pages, no Google API key in WordPress." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Victor+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    var _paq = window._paq = window._paq || [];
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="https://analytics.apogee.gr/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '11']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-nav">
+    <a class="nav-brand" href="index.html" aria-label="Apogee home">
+      <img src="Apogee_logo_2025_gr_2x1.png" alt="Apogee" width="280" height="140" />
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links" role="navigation" aria-label="Main">
+      <li><a class="nav-link" href="index.html">Home</a></li>
+      <li><a class="nav-link" href="pagespeed-watcher.html">PageSpeed Watcher</a></li>
+      <li><a class="nav-link" href="apogee-wp-watcher.html">WordPress</a></li>
+      <li><a class="nav-link" href="website-404-redirects.html">404 Redirects</a></li>
+      <li><a class="nav-link" href="core-web-vitals-checklists.html">CWV</a></li>
+      <li><a class="nav-link is-active" href="blog.html" aria-current="page">Blog</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <p class="section-kicker post-date">15 Nov 2026</p>
+        <h1 class="h-xl">
+          <span class="accent-bar" aria-hidden="true"></span>
+          <span class="title-text">A WordPress plugin for Apogee Watcher</span>
+        </h1>
+        <p class="post-subtitle">A thin wp-admin client for portfolio PageSpeed monitoring: pair each CMS to Watcher, surface scores where editors work, leave quota and schedules on the SaaS.</p>
+
+        <div class="split post-split">
+          <article class="post-article">
+          <p class="body-copy post-lede">
+            Delivery teams know the bounce: client hostname open in WordPress, scores somewhere else in a monitoring tab, and nobody sure the editor who just published saw the same numbers. Search for a “WordPress speed plugin” and you still get optimisers first. We wanted the other job inside wp-admin: continuous monitoring evidence on top of whatever cache or image plugin you already trust.
+          </p>
+
+          <section class="post-section">
+            <p class="col-label">// What we published</p>
+            <div class="content-panel">
+              <p class="body-copy">
+                <strong>Apogee Watcher: Automated PageSpeed Monitoring</strong> is the official WordPress client for <a class="inline-link" href="https://apogeewatcher.com/" target="_blank" rel="noopener">Apogee Watcher</a>. Source lives at <a class="inline-link" href="https://github.com/Apogee-Information-Systems/apogee-wp-watcher" target="_blank" rel="noopener">Apogee-Information-Systems / apogee-wp-watcher</a> (GPL-2.0-or-later). Production ZIPs and self-hosted updates ship from <a class="inline-link" href="https://apogeewatcher.com/tools/wordpress" target="_blank" rel="noopener">apogeewatcher.com/tools/wordpress</a>.
+              </p>
+              <p class="body-copy">
+                You pair one WordPress install to one Watcher site with OAuth 2.0 device authorisation. After connect, wp-admin shows the dashboard widget (latest score plus LCP / INP / CLS), <strong>Watcher → Test results</strong> (pages and recent alerts), admin notices when Watcher has open alerts, and <strong>Tracked pages</strong> on Connection so you can include or pause scheduled URLs without deleting history. From 0.3.4 you can also enqueue an on-demand <strong>Run test</strong> (it uses Watcher quota and API share). Watcher still owns schedules, PageSpeed Insights credentials, budgets, and multi-site history.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Monitoring, not another optimiser</p>
+            <div class="content-panel">
+              <p class="body-copy">
+                Most WordPress “speed” plugins cache pages, minify assets, or convert images. Those tools change how the site loads. This plugin does not. It reads results Watcher already collected and adjusts which permalinks sit on the schedule. Keep Jetpack Boost, LiteSpeed Cache, WP Rocket, or your host cache for optimisation. Keep Watcher for evidence across the client portfolio.
+              </p>
+              <p class="body-copy">
+                Unlike many PageSpeed-in-admin plugins, you never paste a Google API key into WordPress. The plugin talks only to <code>https://apogeewatcher.com</code>. Free and every paid Watcher plan can connect; site caps and test quota still apply, so connecting WordPress does not become a parallel free PageSpeed Insights farm.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Install and pair</p>
+            <div class="content-panel">
+              <p class="body-copy">
+                Requirements are ordinary: WordPress 5.8+, PHP 7.4+, and outbound HTTPS to apogeewatcher.com. Prefer the packaged ZIP from the tools page, then Plugins → Upload. After activate: <strong>Watcher → Connection → Connect to Watcher</strong>, approve the device code on Watcher, bind a matching site, and return to WordPress. Disconnect revokes the refresh token. The plugin does not call the monitoring API before an administrator clicks Connect.
+              </p>
+              <p class="body-copy">
+                Self-hosted updates are live for current ZIP installs via Update URI, so newer versions appear on Dashboard → Updates without a WordPress.org listing. Greek, French, and German language files ship in the repository. Step-by-step pairing also lives in the Watcher docs: <a class="inline-link" href="https://apogeewatcher.com/docs/getting-started/connect-wordpress-plugin" target="_blank" rel="noopener">Connect the WordPress plugin</a>.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Package versus SaaS</p>
+            <div class="content-panel">
+              <p class="body-copy">
+                The WordPress plugin is a thin CMS face for one bound site. Multi-tenant organisations, sitemap discovery, performance budgets, white-label PDFs, and portfolio triage stay in Apogee Watcher. The Laravel PageSpeed package we open-sourced earlier remains the engine for in-app PSI; this repository is the WordPress bridge to the hosted product.
+              </p>
+              <p class="body-copy">
+                Longer product write-up on the Watcher blog: <a class="inline-link" href="https://apogeewatcher.com/blog/apogee-watcher-wordpress-plugin-released" target="_blank" rel="noopener">Apogee Watcher WordPress Plugin Released</a>. Package overview on this site: <a class="inline-link" href="apogee-wp-watcher.html">Apogee Watcher for WordPress</a>.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Links</p>
+            <div class="content-panel">
+              <ul class="feature-list">
+                <li><strong>Repository:</strong> <a class="inline-link" href="https://github.com/Apogee-Information-Systems/apogee-wp-watcher" target="_blank" rel="noopener">Apogee-Information-Systems / apogee-wp-watcher</a></li>
+                <li><strong>Download:</strong> <a class="inline-link" href="https://apogeewatcher.com/tools/wordpress" target="_blank" rel="noopener">apogeewatcher.com/tools/wordpress</a></li>
+                <li><strong>Overview:</strong> <a class="inline-link" href="apogee-wp-watcher.html">Apogee on GitHub — WordPress plugin</a></li>
+                <li><strong>Docs:</strong> <a class="inline-link" href="https://apogeewatcher.com/docs/getting-started/connect-wordpress-plugin" target="_blank" rel="noopener">Connect the WordPress plugin</a></li>
+                <li><strong>Agency platform:</strong> <a class="inline-link" href="https://apogeewatcher.com/" target="_blank" rel="noopener">apogeewatcher.com</a></li>
+              </ul>
+              <p class="body-copy">
+                Issues and pull requests are welcome. Keep PHP 7.4-compatible, escape output, capability-check admin actions, and do not phone home before Connect.
+              </p>
+            </div>
+          </section>
+          </article>
+
+          <aside class="col-stack post-sidebar">
+            <div class="sidebar-section">
+              <p class="col-label">// Open source plugin</p>
+              <article class="pt product sidebar-product">
+                <p class="pt-idx">01</p>
+                <h3>
+                  <a class="announcement-title" href="apogee-wp-watcher.html">Apogee Watcher for WordPress</a>
+                </h3>
+                <p class="repo-path">Apogee-Information-Systems / apogee-wp-watcher</p>
+                <p>Official WordPress plugin for Apogee Watcher: Core Web Vitals in wp-admin, device pairing, tracked pages, and no Google API key in WordPress.</p>
+                <div class="btn-row">
+                  <a class="btn-secondary" href="apogee-wp-watcher.html">Plugin overview</a>
+                  <a class="btn-secondary" href="https://github.com/Apogee-Information-Systems/apogee-wp-watcher" target="_blank" rel="noopener">View on GitHub</a>
+                </div>
+              </article>
+            </div>
+          </aside>
+        </div>
+
+        <p class="site-foot">
+          APOGEE INFORMATION SYSTEMS ·
+          <a class="inline-link" href="https://apogee.gr/" target="_blank" rel="noopener">Greece</a> ·
+          <a class="inline-link" href="https://apogee.lu/">Luxembourg</a> ·
+          <a class="inline-link" href="https://github.com/Apogee-Information-Systems" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <script src="nav.js" defer></script>
+  <script src="copy-code.js" defer></script>
+</body>
+</html>

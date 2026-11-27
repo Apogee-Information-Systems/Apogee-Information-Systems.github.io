@@ -2,11 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://apogee-information-systems.github.io/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-15</lastmod>
   </url>
   <url>
     <loc>https://apogee-information-systems.github.io/pagespeed-watcher.html</loc>
     <lastmod>2026-11-14</lastmod>
+  </url>
+  <url>
+    <loc>https://apogee-information-systems.github.io/apogee-wp-watcher.html</loc>
+    <lastmod>2026-11-15</lastmod>
+  </url>
+  <url>
+    <loc>https://apogee-information-systems.github.io/blog-apogee-watcher-wordpress-plugin.html</loc>
+    <lastmod>2026-11-15</lastmod>
   </url>
   <url>
     <loc>https://apogee-information-systems.github.io/blog-pagespeed-watcher-laravel-13-discovery-and-run-tests.html</loc>
@@ -26,7 +34,7 @@
   </url>
   <url>
     <loc>https://apogee-information-systems.github.io/blog.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-15</lastmod>
   </url>
   <url>
     <loc>https://apogee-information-systems.github.io/core-web-vitals-checklists.html</loc>

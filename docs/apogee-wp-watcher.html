@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apogee Watcher for WordPress — Apogee on GitHub</title>
+  <meta name="description" content="Official WordPress plugin for Apogee Watcher: Core Web Vitals and Lighthouse scores in wp-admin, device pairing, tracked pages, and no Google API key in WordPress." />
+  <meta name="theme-color" content="#ff6633" />
+  <meta name="author" content="Apogee Information Systems" />
+  <link rel="canonical" href="https://apogee-information-systems.github.io/apogee-wp-watcher.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://apogee-information-systems.github.io/apogee-wp-watcher.html" />
+  <meta property="og:title" content="Apogee Watcher for WordPress — Apogee on GitHub" />
+  <meta property="og:description" content="Official WordPress plugin for Apogee Watcher: Core Web Vitals in wp-admin without a Google PageSpeed API key." />
+  <meta property="og:site_name" content="Apogee Information Systems" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Apogee Watcher for WordPress — Apogee on GitHub" />
+  <meta name="twitter:description" content="Official WordPress plugin for Apogee Watcher: Core Web Vitals in wp-admin without a Google PageSpeed API key." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Victor+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    var _paq = window._paq = window._paq || [];
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="https://analytics.apogee.gr/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '11']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-nav">
+    <a class="nav-brand" href="index.html" aria-label="Apogee home">
+      <img src="Apogee_logo_2025_gr_2x1.png" alt="Apogee" width="280" height="140" />
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links" role="navigation" aria-label="Main">
+      <li><a class="nav-link" href="index.html">Home</a></li>
+      <li><a class="nav-link" href="pagespeed-watcher.html">PageSpeed Watcher</a></li>
+      <li><a class="nav-link is-active" href="apogee-wp-watcher.html" aria-current="page">WordPress</a></li>
+      <li><a class="nav-link" href="website-404-redirects.html">404 Redirects</a></li>
+      <li><a class="nav-link" href="core-web-vitals-checklists.html">CWV</a></li>
+      <li><a class="nav-link" href="blog.html">Blog</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <p class="section-kicker">// Open source plugin</p>
+        <h1 class="h-xl">
+          <span class="accent-bar" aria-hidden="true"></span>
+          <span class="title-text">Apogee Watcher for WordPress</span>
+        </h1>
+        <p class="repo-path package-intro">Apogee-Information-Systems / apogee-wp-watcher</p>
+
+        <div class="split package-split">
+          <div class="package-layout">
+            <div class="content-panel">
+              <p class="body-copy">
+                Official WordPress plugin for <a class="inline-link" href="https://apogeewatcher.com/" target="_blank" rel="noopener">Apogee Watcher</a>. Pair one WordPress install to one Watcher site, then read Core Web Vitals and Lighthouse scores, open alerts, and tracked pages in wp-admin. Schedules, PageSpeed Insights quota, budgets, and history stay in Watcher. No Google API key in WordPress.
+              </p>
+              <div class="page-actions">
+                <a class="btn-secondary" href="https://github.com/Apogee-Information-Systems/apogee-wp-watcher" target="_blank" rel="noopener">View on GitHub</a>
+                <a class="btn-secondary" href="https://apogeewatcher.com/tools/wordpress" target="_blank" rel="noopener">Download ZIP</a>
+              </div>
+            </div>
+
+            <div>
+              <p class="col-label">// Features</p>
+              <div class="content-panel">
+                <ul class="feature-list">
+                  <li>OAuth 2.0 device authorisation to connect Watcher (no pasteable API key in the CMS)</li>
+                  <li>Dashboard widget with latest score plus LCP, INP, and CLS</li>
+                  <li>Watcher → Test results: pages, scores, and recent alerts</li>
+                  <li>Tracked pages: bulk include or pause scheduled URLs on the bound Watcher site</li>
+                  <li>Run test: enqueue an on-demand lab check (uses Watcher quota)</li>
+                  <li>Self-hosted updates via Update URI (dashboard updates from apogeewatcher.com)</li>
+                  <li>Translations: Greek, French, German, plus a full <code>.pot</code> catalogue</li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <p class="col-label">// Install</p>
+              <div class="content-panel">
+                <p class="body-copy">
+                  Prefer the production ZIP from <a class="inline-link" href="https://apogeewatcher.com/tools/wordpress" target="_blank" rel="noopener">apogeewatcher.com/tools/wordpress</a>, then Plugins → Add New → Upload Plugin. For development, clone into <code>wp-content/plugins/apogee-watcher</code> and activate.
+                </p>
+              </div>
+              <pre class="code-block"><code>git clone https://github.com/Apogee-Information-Systems/apogee-wp-watcher.git \
+  wp-content/plugins/apogee-watcher
+
+# Activate in Plugins, then:
+# Watcher → Connection → Connect to Watcher</code></pre>
+            </div>
+
+            <div>
+              <p class="col-label">// Requirements</p>
+              <div class="content-panel">
+                <ul class="feature-list">
+                  <li>WordPress 5.8+ (tested up to 7.1)</li>
+                  <li>PHP 7.4+</li>
+                  <li>Outbound HTTPS to <code>https://apogeewatcher.com</code> only</li>
+                </ul>
+                <p class="body-copy" style="margin-top: 16px;">
+                  This is a monitoring client, not an optimiser. Keep your cache, image, or critical-CSS plugin for speed work. Use Watcher for evidence, history, and alerts.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-stack package-sidebar">
+            <div class="announcements-section">
+              <p class="col-label">// Blog</p>
+              <div class="announcements-panel">
+                <ul class="announcements-list">
+                  <li class="announcement-item">
+                    <p class="announcement-date">Nov 2026</p>
+                    <h3>
+                      <a class="announcement-title" href="blog-apogee-watcher-wordpress-plugin.html">A WordPress plugin for Apogee Watcher</a>
+                    </h3>
+                    <p class="announcement-excerpt">Official wp-admin client for Apogee Watcher: device pairing, scores and alerts in WordPress, tracked pages, and self-hosted updates.</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <p class="site-foot">
+          APOGEE INFORMATION SYSTEMS ·
+          <a class="inline-link" href="https://apogee.gr/" target="_blank" rel="noopener">Greece</a> ·
+          <a class="inline-link" href="https://apogee.lu/">Luxembourg</a> ·
+          <a class="inline-link" href="https://github.com/Apogee-Information-Systems" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <script src="nav.js" defer></script>
+  <script src="copy-code.js" defer></script>
+</body>
+</html>
