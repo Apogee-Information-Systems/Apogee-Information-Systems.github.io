@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CWV SEO priority — Apogee on GitHub</title>
+  <meta name="description" content="OpenSEO agent skill: prioritise Core Web Vitals fixes by organic traffic value from Search Console or ranked keywords, joined to Lighthouse LCP, INP, and CLS." />
+  <meta name="theme-color" content="#ff6633" />
+  <meta name="author" content="Apogee Information Systems" />
+  <link rel="canonical" href="https://apogee-information-systems.github.io/cwv-seo-priority.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://apogee-information-systems.github.io/cwv-seo-priority.html" />
+  <meta property="og:title" content="CWV SEO priority — Apogee on GitHub" />
+  <meta property="og:description" content="OpenSEO skill that ranks Core Web Vitals fixes by organic value, not by the worst Lighthouse score alone." />
+  <meta property="og:site_name" content="Apogee Information Systems" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="CWV SEO priority — Apogee on GitHub" />
+  <meta name="twitter:description" content="OpenSEO skill that ranks Core Web Vitals fixes by organic value, not by the worst Lighthouse score alone." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Victor+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    var _paq = window._paq = window._paq || [];
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="https://analytics.apogee.gr/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '11']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-nav">
+    <a class="nav-brand" href="index.html" aria-label="Apogee home">
+      <img src="Apogee_logo_2025_gr_2x1.png" alt="Apogee" width="280" height="140" />
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links" role="navigation" aria-label="Main">
+      <li><a class="nav-link" href="index.html">Home</a></li>
+      <li><a class="nav-link" href="pagespeed-watcher.html">PageSpeed Watcher</a></li>
+      <li><a class="nav-link" href="apogee-wp-watcher.html">WordPress</a></li>
+      <li><a class="nav-link" href="website-404-redirects.html">404 Redirects</a></li>
+      <li><a class="nav-link" href="core-web-vitals-checklists.html">CWV</a></li>
+      <li><a class="nav-link" href="blog.html">Blog</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <p class="section-kicker">// Open source skill</p>
+        <h1 class="h-xl">
+          <span class="accent-bar" aria-hidden="true"></span>
+          <span class="title-text">CWV SEO priority</span>
+        </h1>
+        <p class="repo-path package-intro">Apogee-Information-Systems / cwv-seo-priority</p>
+
+        <div class="split package-split">
+          <div class="package-layout">
+            <div class="content-panel">
+              <p class="body-copy">
+                OpenSEO agent skill that prioritises Core Web Vitals fixes by organic value, not by the worst Lighthouse score alone. It joins Search Console (or ranked-keyword) demand to a Lighthouse sample (LCP, INP, CLS) and emits a fix-first backlog. Listed for <a class="inline-link" href="https://seo.party/" target="_blank" rel="noopener">SEO.party</a>. Needs the <a class="inline-link" href="https://openseo.so" target="_blank" rel="noopener">OpenSEO</a> MCP server connected to your agent.
+              </p>
+              <div class="page-actions">
+                <a class="btn-secondary" href="https://github.com/Apogee-Information-Systems/cwv-seo-priority" target="_blank" rel="noopener">View on GitHub</a>
+                <a class="btn-secondary" href="https://seo.party/" target="_blank" rel="noopener">SEO.party</a>
+              </div>
+            </div>
+
+            <div>
+              <p class="col-label">// What it does</p>
+              <div class="content-panel">
+                <ul class="feature-list">
+                  <li>Pulls page-level organic demand from Google Search Console when connected, or ranked keywords as a fallback</li>
+                  <li>Runs an OpenSEO site audit with Lighthouse on</li>
+                  <li>Joins the Lighthouse sample (LCP, INP, CLS) to that demand</li>
+                  <li>Emits a fix-first backlog ordered by organic value at risk</li>
+                  <li>Separates protect/watch pages and lab-only samples so low-traffic failures do not jump the queue</li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <p class="col-label">// Install</p>
+              <div class="content-panel">
+                <p class="body-copy">
+                  Copy or clone the repository so your agent can load <code>SKILL.md</code> (Cursor, Claude Code, Codex, and other Agent Skills clients). On SEO.party, use the install command from the skill page once listed. Connect OpenSEO MCP before running.
+                </p>
+              </div>
+              <pre class="code-block"><code>git clone https://github.com/Apogee-Information-Systems/cwv-seo-priority.git
+
+# Point your agent at SKILL.md, then ask which ranking
+# pages to speed up first for Core Web Vitals / SEO.</code></pre>
+            </div>
+
+            <div>
+              <p class="col-label">// Scope</p>
+              <div class="content-panel">
+                <ul class="feature-list">
+                  <li>MIT licence</li>
+                  <li>Requires OpenSEO MCP (<a class="inline-link" href="https://openseo.so" target="_blank" rel="noopener">openseo.so</a>)</li>
+                  <li>One-shot prioritised CWV list, not a full SEO audit and not continuous monitoring</li>
+                  <li>Lab metrics are not CrUX field data; OpenSEO Lighthouse samples about 10 URLs per audit</li>
+                </ul>
+                <p class="body-copy" style="margin-top: 16px;">
+                  Maintained by Apogee Information Systems, makers of <a class="inline-link" href="https://apogeewatcher.com/" target="_blank" rel="noopener">Apogee Watcher</a>. The skill uses OpenSEO data only; Watcher is not required to run it. For monitoring SOPs and playbooks, see <a class="inline-link" href="core-web-vitals-checklists.html">Core Web Vitals Checklists</a>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-stack package-sidebar">
+            <div class="announcements-section">
+              <p class="col-label">// Blog</p>
+              <div class="announcements-panel">
+                <ul class="announcements-list">
+                  <li class="announcement-item">
+                    <p class="announcement-date">Nov 2026</p>
+                    <h3>
+                      <a class="announcement-title" href="blog-cwv-seo-priority.html">Which Core Web Vitals pages to fix first: An OpenSEO agent skill</a>
+                    </h3>
+                    <p class="announcement-excerpt">Agent skill that ranks Core Web Vitals fixes by organic traffic value instead of the ugliest Lighthouse screenshot.</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <p class="site-foot">
+          APOGEE INFORMATION SYSTEMS ·
+          <a class="inline-link" href="https://apogee.gr/" target="_blank" rel="noopener">Greece</a> ·
+          <a class="inline-link" href="https://apogee.lu/">Luxembourg</a> ·
+          <a class="inline-link" href="https://github.com/Apogee-Information-Systems" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <script src="nav.js" defer></script>
+  <script src="copy-code.js" defer></script>
+</body>
+</html>

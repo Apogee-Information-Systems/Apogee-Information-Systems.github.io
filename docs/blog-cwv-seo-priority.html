@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Which Core Web Vitals pages to fix first: An OpenSEO agent skill — Apogee on GitHub</title>
+  <meta name="description" content="We published cwv-seo-priority: an OpenSEO agent skill that ranks Core Web Vitals fixes by organic value from Search Console or ranked keywords, joined to Lighthouse LCP, INP, and CLS." />
+  <meta name="theme-color" content="#ff6633" />
+  <meta name="author" content="Apogee Information Systems" />
+  <link rel="canonical" href="https://apogee-information-systems.github.io/blog-cwv-seo-priority.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://apogee-information-systems.github.io/blog-cwv-seo-priority.html" />
+  <meta property="og:title" content="Which Core Web Vitals pages to fix first: An OpenSEO agent skill — Apogee on GitHub" />
+  <meta property="og:description" content="OpenSEO skill that ranks Core Web Vitals fixes by organic traffic value, not by the worst Lighthouse score alone." />
+  <meta property="og:site_name" content="Apogee Information Systems" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Which Core Web Vitals pages to fix first: An OpenSEO agent skill — Apogee on GitHub" />
+  <meta name="twitter:description" content="OpenSEO skill that ranks Core Web Vitals fixes by organic traffic value, not by the worst Lighthouse score alone." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Victor+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    var _paq = window._paq = window._paq || [];
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="https://analytics.apogee.gr/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '11']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-nav">
+    <a class="nav-brand" href="index.html" aria-label="Apogee home">
+      <img src="Apogee_logo_2025_gr_2x1.png" alt="Apogee" width="280" height="140" />
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links" role="navigation" aria-label="Main">
+      <li><a class="nav-link" href="index.html">Home</a></li>
+      <li><a class="nav-link" href="pagespeed-watcher.html">PageSpeed Watcher</a></li>
+      <li><a class="nav-link" href="apogee-wp-watcher.html">WordPress</a></li>
+      <li><a class="nav-link" href="website-404-redirects.html">404 Redirects</a></li>
+      <li><a class="nav-link" href="core-web-vitals-checklists.html">CWV</a></li>
+      <li><a class="nav-link is-active" href="blog.html" aria-current="page">Blog</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <p class="section-kicker post-date">27 Nov 2026</p>
+        <h1 class="h-xl">
+          <span class="accent-bar" aria-hidden="true"></span>
+          <span class="title-text">Which Core Web Vitals pages to fix first: An OpenSEO agent skill</span>
+        </h1>
+        <p class="post-subtitle">An agent skill that ranks Core Web Vitals fixes by organic traffic value, not by the ugliest Lighthouse screenshot.</p>
+
+        <div class="split post-split">
+          <article class="post-article">
+          <p class="body-copy post-lede">
+            A site audit that sorts pages by the worst Performance score will happily send you to a forgotten archive URL while the money landing page sits at “needs improvement” with real Search Console clicks. We published <a class="inline-link" href="https://github.com/Apogee-Information-Systems/cwv-seo-priority" target="_blank" rel="noopener">cwv-seo-priority</a> so an OpenSEO-connected agent joins organic demand to lab Core Web Vitals and hands you a fix-first backlog.
+          </p>
+
+          <section class="post-section">
+            <p class="col-label">// What we published</p>
+            <div class="content-panel">
+              <p class="body-copy">
+                <strong>CWV SEO priority</strong> is an Agent Skills package (<code>SKILL.md</code>, MIT) aimed at Cursor, Claude Code, Codex, and similar clients. It is listed for the <a class="inline-link" href="https://seo.party/" target="_blank" rel="noopener">SEO.party</a> community of OpenSEO skills. The skill requires the <a class="inline-link" href="https://openseo.so" target="_blank" rel="noopener">OpenSEO</a> MCP server; without that connection it stops rather than inventing volumes or CWV numbers.
+              </p>
+              <p class="body-copy">
+                The run is deliberate and narrow. Prefer Google Search Console page performance when the property is bound (clicks and impressions, free reads). Fall back to ranked keywords when GSC is missing. Run a site audit with Lighthouse on, read LCP, INP, and CLS for the sampled URLs, then score organic value at risk so high-traffic failing pages outrank lab-only noise. Output splits into fix-first, protect/watch, lab-only sample, and coverage gaps (sample size, lab versus field, audit date and device).
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Why organic value, not score alone</p>
+            <div class="content-panel">
+              <p class="body-copy">
+                Agencies already know the failure mode: a sprint burns on the red-est Lighthouse URL in the crawl, then the retainer still asks why the product page that ranks for the head query feels slow on mobile. Sorting by Performance score alone ignores demand. Sorting by CWV failure alone ignores which failures sit on organic landings.
+              </p>
+              <p class="body-copy">
+                The skill multiplies demand (GSC clicks heavily, or estimated traffic without GSC) by how many lab CWV metrics fail Google’s “good” thresholds, and bumps pages with a Performance score under 50. High-organic pages that already pass stay in protect/watch. Failures with little search evidence stay in lab-only so they do not jump the queue.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Install</p>
+            <div class="content-panel">
+              <p class="body-copy">
+                Clone the repository and point your agent at <code>SKILL.md</code>, or use the SEO.party install path once the skill page is live. Connect OpenSEO first (<code>whoami</code>). Then ask which ranking pages to speed up first for Core Web Vitals or SEO.
+              </p>
+            </div>
+            <pre class="code-block"><code>git clone https://github.com/Apogee-Information-Systems/cwv-seo-priority.git
+
+# Load SKILL.md in your agent client, with OpenSEO MCP connected.</code></pre>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// What this is not</p>
+            <div class="content-panel">
+              <p class="body-copy">
+                Not a full SEO audit (use OpenSEO’s broader seo-audit skill for content, indexation, and links). Not a CrUX field report. Not continuous monitoring: OpenSEO’s Lighthouse sample is about ten URLs per audit, and a one-shot backlog does not replace scheduled PageSpeed checks if you need alerts over time. For monitoring SOPs and agency playbooks we already publish, see <a class="inline-link" href="core-web-vitals-checklists.html">Core Web Vitals Checklists</a>. For ongoing multi-site monitoring, <a class="inline-link" href="https://apogeewatcher.com/" target="_blank" rel="noopener">Apogee Watcher</a> is separate; the skill does not require it.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Links</p>
+            <div class="content-panel">
+              <ul class="feature-list">
+                <li><strong>Repository:</strong> <a class="inline-link" href="https://github.com/Apogee-Information-Systems/cwv-seo-priority" target="_blank" rel="noopener">Apogee-Information-Systems / cwv-seo-priority</a></li>
+                <li><strong>Overview:</strong> <a class="inline-link" href="cwv-seo-priority.html">Apogee on GitHub — CWV SEO priority</a></li>
+                <li><strong>OpenSEO:</strong> <a class="inline-link" href="https://openseo.so" target="_blank" rel="noopener">openseo.so</a></li>
+                <li><strong>SEO.party:</strong> <a class="inline-link" href="https://seo.party/" target="_blank" rel="noopener">seo.party</a></li>
+                <li><strong>Related checklists:</strong> <a class="inline-link" href="core-web-vitals-checklists.html">Core Web Vitals Checklists</a></li>
+              </ul>
+              <p class="body-copy">
+                Issues and pull requests are welcome, especially from teams that already run OpenSEO audits and want the CWV join step to stay honest about sample size and lab limits.
+              </p>
+            </div>
+          </section>
+          </article>
+
+          <aside class="col-stack post-sidebar">
+            <div class="sidebar-section">
+              <p class="col-label">// Open source skill</p>
+              <article class="pt product sidebar-product">
+                <p class="pt-idx">01</p>
+                <h3>
+                  <a class="announcement-title" href="cwv-seo-priority.html">CWV SEO priority</a>
+                </h3>
+                <p class="repo-path">Apogee-Information-Systems / cwv-seo-priority</p>
+                <p>OpenSEO agent skill: prioritise Core Web Vitals fixes by organic traffic value, not by the worst Lighthouse score alone.</p>
+                <div class="btn-row">
+                  <a class="btn-secondary" href="cwv-seo-priority.html">Skill overview</a>
+                  <a class="btn-secondary" href="https://github.com/Apogee-Information-Systems/cwv-seo-priority" target="_blank" rel="noopener">View on GitHub</a>
+                </div>
+              </article>
+            </div>
+          </aside>
+        </div>
+
+        <p class="site-foot">
+          APOGEE INFORMATION SYSTEMS ·
+          <a class="inline-link" href="https://apogee.gr/" target="_blank" rel="noopener">Greece</a> ·
+          <a class="inline-link" href="https://apogee.lu/">Luxembourg</a> ·
+          <a class="inline-link" href="https://github.com/Apogee-Information-Systems" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <script src="nav.js" defer></script>
+  <script src="copy-code.js" defer></script>
+</body>
+</html>
