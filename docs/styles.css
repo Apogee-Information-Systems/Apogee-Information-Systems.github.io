@@ -346,6 +346,10 @@ a { color: inherit; }
   justify-content: flex-end;
 }
 .pt.product .btn-secondary { margin-top: 0; }
+.pt.product > .btn-secondary {
+  align-self: flex-end;
+  width: auto;
+}
 
 .about-panel,
 .content-panel {
