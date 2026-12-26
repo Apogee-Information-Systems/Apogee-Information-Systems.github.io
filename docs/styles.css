@@ -661,11 +661,9 @@ a { color: inherit; }
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .package-sidebar {
-    position: static;
-  }
-  .post-sidebar {
-    position: static;
+  .package-split,
+  .post-split {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
   .post-columns {
     grid-template-columns: 1fr;
@@ -728,5 +726,16 @@ a { color: inherit; }
     box-shadow: none;
     transform: none;
     background: var(--surface);
+  }
+}
+
+@media (max-width: 640px) {
+  .package-split,
+  .post-split {
+    grid-template-columns: 1fr;
+  }
+  .package-sidebar,
+  .post-sidebar {
+    position: static;
   }
 }
