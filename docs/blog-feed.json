@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-26T21:51:31Z",
+  "source": "https://apogeewatcher.com/blog/feed.xml",
+  "items": [
+    {
+      "title": "requestAnimationFrame and INP: When rAF Work Delays the Next Paint",
+      "link": "https://apogeewatcher.com/blog/requestanimationframe-inp-presentation-delay",
+      "pubDate": "Sat, 26 Dec 2026 00:00:00 +0100",
+      "description": "requestAnimationFrame aligns work with the browser’s paint cycle. Heavy rAF callbacks still run before the next frame, so they can inflate Interaction to Next Paint presentation de…"
+    },
+    {
+      "title": "Accessibility Monitoring in Watcher: Findings, Client Reports, and Budget Alerts",
+      "link": "https://apogeewatcher.com/blog/accessibility-monitoring-findings-client-reports-budget-alerts",
+      "pubDate": "Wed, 23 Dec 2026 00:00:00 +0100",
+      "description": "Apogee Watcher turns the Lighthouse accessibility score in every PageSpeed Insights run into element-level findings, a domain report Accessibility tab and JSON export, and a Min Ac…"
+    },
+    {
+      "title": "Chrome DevTools MCP for Performance Debugging: What Agencies Should Use It For",
+      "link": "https://apogeewatcher.com/blog/chrome-devtools-mcp-performance-debugging-agencies",
+      "pubDate": "Tue, 22 Dec 2026 00:00:00 +0100",
+      "description": "Chrome DevTools MCP lets a coding agent drive a real browser, record a performance trace, and propose a fix. What that loop genuinely proves for an agency, where it stops, and whic…"
+    },
+    {
+      "title": "WordPress Performance Monitoring for Agencies: Schedules, Budgets, Plugin, and API",
+      "link": "https://apogeewatcher.com/blog/wordpress-performance-monitoring-for-agencies-schedules-budgets-plugin-api",
+      "pubDate": "Sat, 19 Dec 2026 00:00:00 +0100",
+      "description": "A per-client WordPress monitoring spine: which URLs to schedule, at what priority and cadence, against which budgets, plus the plugin and API paths for editor-facing evidence."
+    },
+    {
+      "title": "content-visibility for Long Pages: Faster Rendering Without Breaking LCP or INP",
+      "link": "https://apogeewatcher.com/blog/content-visibility-long-pages-lcp-inp",
+      "pubDate": "Thu, 17 Dec 2026 00:00:00 +0100",
+      "description": "content-visibility: auto can skip rendering work for off-screen sections on long pages. Here is when it helps, how contain-intrinsic-size avoids CLS, and how to verify LCP and INP…"
+    }
+  ]
+}

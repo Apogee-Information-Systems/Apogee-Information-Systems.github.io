@@ -1,5 +1,6 @@
 (function () {
   var FEED_URL = 'https://apogeewatcher.com/blog/feed.xml';
+  var FEED_JSON_URL = 'blog-feed.json';
   var POST_LIMIT = 5;
   var BLOG_HOME = 'https://apogeewatcher.com/blog';
 
@@ -70,11 +71,8 @@
     container.innerHTML = '<p class="blog-feed-message">' + message + '</p>';
   }
 
-  function loadBlogFeed() {
-    var container = document.getElementById('blog-feed');
-    if (!container) return;
-
-    fetch(FEED_URL)
+  function loadFromRss(container) {
+    return fetch(FEED_URL)
       .then(function (response) {
         if (!response.ok) throw new Error('Feed request failed');
         return response.text();
@@ -108,13 +106,49 @@
 
         if (!posts.length) throw new Error('No posts found');
         renderPosts(container, posts);
+      });
+  }
+
+  function loadFromJson(container) {
+    return fetch(FEED_JSON_URL)
+      .then(function (response) {
+        if (!response.ok) throw new Error('Feed snapshot request failed');
+        return response.json();
       })
-      .catch(function () {
+      .then(function (data) {
+        var posts = (data.items || [])
+          .slice(0, POST_LIMIT)
+          .map(function (item) {
+            return {
+              title: item.title || '',
+              link: item.link || BLOG_HOME,
+              date: formatDate(item.pubDate || ''),
+              description: truncate(item.description || '', 180),
+            };
+          })
+          .filter(function (post) {
+            return post.title && post.link;
+          });
+
+        if (!posts.length) throw new Error('No posts found');
+        renderPosts(container, posts);
+      });
+  }
+
+  function loadBlogFeed() {
+    var container = document.getElementById('blog-feed');
+    if (!container) return;
+
+    // The Apogee Watcher RSS feed is cross-origin; if CORS blocks it (or it is
+    // unreachable), fall back to the same-origin snapshot kept in blog-feed.json.
+    loadFromRss(container).catch(function () {
+      return loadFromJson(container).catch(function () {
         renderError(
           container,
           'Latest posts could not be loaded. Visit the Apogee Watcher blog for updates.'
         );
       });
+    });
   }
 
   if (document.readyState === 'loading') {
