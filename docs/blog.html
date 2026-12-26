@@ -41,11 +41,22 @@
     <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <ul class="nav-links" id="nav-links" role="navigation" aria-label="Main">
       <li><a class="nav-link" href="index.html">Home</a></li>
-      <li><a class="nav-link" href="pagespeed-watcher.html">PageSpeed Watcher</a></li>
-      <li><a class="nav-link" href="apogee-wp-watcher.html">WordPress</a></li>
-      <li><a class="nav-link" href="website-404-redirects.html">404 Redirects</a></li>
-      <li><a class="nav-link" href="core-web-vitals-checklists.html">CWV</a></li>
-      <li><a class="nav-link is-active" href="blog.html" aria-current="page">Blog</a></li>
+      <li class="nav-item has-submenu">
+        <a class="nav-link" href="packages.html">Packages</a>
+        <ul class="nav-submenu">
+          <li><a class="nav-sublink" href="pagespeed-watcher.html">PageSpeed Watcher</a></li>
+          <li><a class="nav-sublink" href="apogee-wp-watcher.html">Watcher for WordPress</a></li>
+          <li><a class="nav-sublink" href="website-404-redirects.html">404 Redirects (Laravel)</a></li>
+          <li><a class="nav-sublink" href="core-web-vitals-checklists.html">CWV Checklists</a></li>
+          <li><a class="nav-sublink" href="cwv-seo-priority.html">CWV SEO priority</a></li>
+          <li><a class="nav-sublink" href="craft-herald.html">Herald (Craft CMS)</a></li>
+          <li><a class="nav-sublink" href="craft-website-404-redirects.html">404 Redirects (Craft)</a></li>
+        </ul>
+      </li>
+      <li><a class="nav-link is-active" aria-current="page" href="blog.html">Blog</a></li>
+    </ul>
+      </li>
+      <li><a class="nav-link is-active" aria-current="page" href="blog.html">Blog</a></li>
     </ul>
   </header>
 
@@ -60,6 +71,13 @@
         <div class="announcements-section">
           <div class="announcements-panel">
             <ul class="announcements-list">
+              <li class="announcement-item">
+                <p class="announcement-date">Dec 2026</p>
+                <h3>
+                  <a class="announcement-title" href="blog-open-sourcing-craft-herald-website-404-redirects.html">Two Craft CMS 5 plugins, open-sourced: Herald and Website 404 Redirects</a>
+                </h3>
+                <p class="announcement-excerpt">After rebuilding Nantia.co on Craft CMS 5, we packaged the newsletter and 404-handling tools we needed and released them under MIT: Herald for double opt-in newsletters and campaigns, and Website 404 Redirects for Craft.</p>
+              </li>
               <li class="announcement-item">
                 <p class="announcement-date">27 Nov 2026</p>
                 <h3>

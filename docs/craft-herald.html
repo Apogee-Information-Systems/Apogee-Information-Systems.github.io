@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Herald — Apogee on GitHub</title>
+  <meta name="description" content="Free open-source newsletter plugin for Craft CMS 5: subscriber management, double opt-in, and batched campaign sending through Craft's own mailer." />
+  <meta name="theme-color" content="#ff6633" />
+  <meta name="author" content="Apogee Information Systems" />
+  <link rel="canonical" href="https://apogee-information-systems.github.io/craft-herald.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://apogee-information-systems.github.io/craft-herald.html" />
+  <meta property="og:title" content="Herald — Apogee on GitHub" />
+  <meta property="og:description" content="Open-source newsletter plugin for Craft CMS 5 — subscribers, double opt-in, and campaigns through Craft's mailer." />
+  <meta property="og:site_name" content="Apogee Information Systems" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Herald — Apogee on GitHub" />
+  <meta name="twitter:description" content="Open-source newsletter plugin for Craft CMS 5 — subscribers, double opt-in, and campaigns through Craft's mailer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Victor+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    var _paq = window._paq = window._paq || [];
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="https://analytics.apogee.gr/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '11']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-nav">
+    <a class="nav-brand" href="index.html" aria-label="Apogee home">
+      <img src="Apogee_logo_2025_gr_2x1.png" alt="Apogee" width="280" height="140" />
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links" role="navigation" aria-label="Main">
+      <li><a class="nav-link" href="index.html">Home</a></li>
+      <li class="nav-item has-submenu">
+        <a class="nav-link is-active" aria-current="page" href="packages.html">Packages</a>
+        <ul class="nav-submenu">
+          <li><a class="nav-sublink" href="pagespeed-watcher.html">PageSpeed Watcher</a></li>
+          <li><a class="nav-sublink" href="apogee-wp-watcher.html">Watcher for WordPress</a></li>
+          <li><a class="nav-sublink" href="website-404-redirects.html">404 Redirects (Laravel)</a></li>
+          <li><a class="nav-sublink" href="core-web-vitals-checklists.html">CWV Checklists</a></li>
+          <li><a class="nav-sublink" href="cwv-seo-priority.html">CWV SEO priority</a></li>
+          <li><a class="nav-sublink is-active" aria-current="page" href="craft-herald.html">Herald (Craft CMS)</a></li>
+          <li><a class="nav-sublink" href="craft-website-404-redirects.html">404 Redirects (Craft)</a></li>
+        </ul>
+      </li>
+      <li><a class="nav-link" href="blog.html">Blog</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <p class="section-kicker">// Open source plugin</p>
+        <h1 class="h-xl">
+          <span class="accent-bar" aria-hidden="true"></span>
+          <span class="title-text">Herald</span>
+        </h1>
+        <p class="repo-path package-intro">Apogee-Information-Systems / craft-herald</p>
+
+        <div class="split package-split">
+          <div class="package-layout">
+            <div class="content-panel">
+              <p class="body-copy">
+                A free, open-source newsletter plugin for Craft CMS 5: subscriber management, double opt-in, and batched campaign sending through Craft's own mailer. No external ESP integration, no license key, no edition caps. Subscribers are a Craft element type, lists group them by handle, and campaigns render per recipient with Twig.
+              </p>
+              <div class="page-actions">
+                <a class="btn-secondary" href="https://github.com/Apogee-Information-Systems/craft-herald" target="_blank" rel="noopener">View on GitHub</a>
+              </div>
+            </div>
+
+            <div>
+              <p class="col-label">// Features</p>
+              <div class="content-panel">
+                <ul class="feature-list">
+                  <li>Subscribers as a Craft element type with <code>pending</code>, <code>active</code>, <code>unsubscribed</code>, <code>bounced</code>, and <code>complained</code> statuses</li>
+                  <li>Double opt-in: signup creates a pending subscriber and sends a single-use confirmation link (48 h default)</li>
+                  <li>Signed permanent unsubscribe links plus <code>List-Unsubscribe</code> and <code>List-Unsubscribe-Post</code> (RFC 8058) headers</li>
+                  <li>Campaigns: compose in the control panel, test send, schedule, and send in batches through Craft's queue</li>
+                  <li>Per-recipient send log with retry, pause, resume, and cancel</li>
+                  <li>Per-recipient Twig rendering using Craft's mailer</li>
+                  <li>Import from Dispatch, CSV import/export, and scheduled-campaign console commands</li>
+                  <li>Per-IP signup rate limiting, honeypot field, and minimum time-to-submit check</li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <p class="col-label">// Install</p>
+              <pre class="code-block"><code>composer require apogee/craft-herald
+php craft plugin/install herald
+php craft project-config/rebuild   # commit the generated config</code></pre>
+              <div class="content-panel" style="margin-top: 16px;">
+                <p class="body-copy">
+                  Optionally add a dedicated secret for unlimited-lifetime unsubscribe links to <code>.env</code>:
+                </p>
+                <pre class="code-block"><code>HERALD_SECRET=&lt;64 hex characters&gt;</code></pre>
+                <p class="body-copy" style="margin-top: 16px;">
+                  <code>php craft herald/secret</code> will check and explain this. Without it, Herald falls back to Craft's security key (rotating that key invalidates old unsubscribe links).
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <p class="col-label">// Signup form</p>
+              <pre class="code-block"><code>{{ craft.herald.signupForm('newsletter', {
+    askName: true,
+    emailLabel: 'Your email address',
+    buttonLabel: 'Subscribe',
+    consentText: 'I agree to receive the newsletter and accept the [privacy policy](/privacy-policy/).',
+    source: 'footer',
+    formId: 'footer-signup',
+}) }}</code></pre>
+            </div>
+
+            <div>
+              <p class="col-label">// Console commands</p>
+              <pre class="code-block"><code>php craft herald/import file.csv [--list=newsletter] [--status=active]
+php craft herald/export [--list=newsletter] [--status=active] [--out=file.csv]
+php craft herald/import-dispatch [--dry-run]
+php craft herald/send-test &lt;campaignId&gt; &lt;email&gt;
+php craft herald/send-scheduled          # run every 5 minutes via cron
+php craft herald/prune [--days=90]
+php craft herald/secret</code></pre>
+              <div class="content-panel" style="margin-top: 16px;">
+                <p class="body-copy">Cron line for scheduled campaigns:</p>
+                <pre class="code-block"><code>*/5 * * * * cd /path/to/project &amp;&amp; php craft herald/send-scheduled &gt;&gt; /dev/null 2&gt;&amp;1</code></pre>
+              </div>
+            </div>
+
+            <div>
+              <p class="col-label">// Permissions</p>
+              <div class="content-panel">
+                <ul class="feature-list">
+                  <li><code>herald:manageSubscribers</code></li>
+                  <li><code>herald:manageCampaigns</code></li>
+                  <li><code>herald:sendCampaigns</code></li>
+                  <li><code>herald:manageSettings</code></li>
+                </ul>
+                <p class="body-copy" style="margin-top: 16px;">
+                  Campaign bodies are rendered as Twig, so only grant <code>herald:manageCampaigns</code> to trusted editors.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <p class="col-label">// Requirements</p>
+              <div class="content-panel">
+                <ul class="feature-list">
+                  <li>Craft CMS 5.0+ (PHP 8.2+)</li>
+                  <li>A working Craft mailer configuration (SMTP, Mailgun, Postmark, SES, sendmail…)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-stack package-sidebar">
+            <div class="announcements-section">
+              <p class="col-label">// Blog</p>
+              <div class="announcements-panel">
+                <ul class="announcements-list">
+                  <li class="announcement-item">
+                    <p class="announcement-date">Dec 2026</p>
+                    <h3>
+                      <a class="announcement-title" href="blog-open-sourcing-craft-herald-website-404-redirects.html">Two Craft CMS 5 plugins, open-sourced: Herald and Website 404 Redirects</a>
+                    </h3>
+                    <p class="announcement-excerpt">We packaged the newsletter and 404-handling tools we needed for a WordPress-to-Craft migration and released them under MIT.</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <p class="site-foot">
+          APOGEE INFORMATION SYSTEMS ·
+          <a class="inline-link" href="https://apogee.gr/" target="_blank" rel="noopener">Greece</a> ·
+          <a class="inline-link" href="https://apogee.lu/">Luxembourg</a> ·
+          <a class="inline-link" href="https://github.com/Apogee-Information-Systems" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <script src="nav.js" defer></script>
+  <script src="copy-code.js" defer></script>
+</body>
+</html>

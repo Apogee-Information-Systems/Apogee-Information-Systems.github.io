@@ -132,6 +132,62 @@ a { color: inherit; }
   transform: translate(2px, 2px);
 }
 
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.nav-item.has-submenu > .nav-link::after {
+  content: "▾";
+  margin-left: 6px;
+  font-size: 9px;
+  line-height: 1;
+}
+.nav-submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 110;
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  min-width: 250px;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-hard);
+}
+@media (min-width: 981px) {
+  .nav-item:hover > .nav-submenu,
+  .nav-item:focus-within > .nav-submenu {
+    display: flex;
+  }
+}
+.nav-sublink {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+}
+.nav-sublink:hover {
+  color: var(--accent);
+  border-color: var(--border);
+}
+.nav-sublink.is-active {
+  color: var(--accent);
+  border-color: var(--fg);
+  background: var(--surface);
+}
+
 
 .section {
   padding: clamp(48px, 7vw, 88px) clamp(16px, 3vw, 40px);
@@ -721,6 +777,57 @@ a { color: inherit; }
 
   .nav-links .nav-link:hover,
   .nav-links .nav-link.is-active {
+    color: var(--accent);
+    border-color: var(--border);
+    box-shadow: none;
+    transform: none;
+    background: var(--surface);
+  }
+
+  .nav-links .nav-item {
+    display: block;
+    grid-column: 1 / -1;
+  }
+
+  .nav-links .nav-item.has-submenu > .nav-link {
+    width: 100%;
+  }
+
+  .nav-item.has-submenu > .nav-link::after {
+    content: none;
+  }
+
+  .nav-links .nav-submenu {
+    display: grid;
+    position: static;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    min-width: 0;
+    padding: 6px 0 0;
+    margin: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .nav-links .nav-sublink {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 10px 12px;
+    min-height: 44px;
+    line-height: 24px;
+    background: var(--surface);
+    color: var(--fg);
+    box-shadow: none;
+    transform: none;
+  }
+
+  .nav-links .nav-sublink:hover,
+  .nav-links .nav-sublink.is-active {
     color: var(--accent);
     border-color: var(--border);
     box-shadow: none;

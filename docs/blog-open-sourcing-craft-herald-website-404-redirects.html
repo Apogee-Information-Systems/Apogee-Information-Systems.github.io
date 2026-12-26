@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Two Craft CMS 5 plugins, open-sourced: Herald and Website 404 Redirects — Apogee on GitHub</title>
+  <meta name="description" content="We open-sourced two Craft CMS 5 plugins: Herald for double opt-in newsletters and campaigns, and Website 404 Redirects for logging 404s and managing 301s." />
+  <meta name="theme-color" content="#ff6633" />
+  <meta name="author" content="Apogee Information Systems" />
+  <link rel="canonical" href="https://apogee-information-systems.github.io/blog-open-sourcing-craft-herald-website-404-redirects.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://apogee-information-systems.github.io/blog-open-sourcing-craft-herald-website-404-redirects.html" />
+  <meta property="og:title" content="Two Craft CMS 5 plugins, open-sourced: Herald and Website 404 Redirects — Apogee on GitHub" />
+  <meta property="og:description" content="After rebuilding Nantia.co on Craft CMS 5, we packaged the newsletter and 404-handling tools we needed and released them under MIT." />
+  <meta property="og:site_name" content="Apogee Information Systems" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Two Craft CMS 5 plugins, open-sourced: Herald and Website 404 Redirects — Apogee on GitHub" />
+  <meta name="twitter:description" content="We open-sourced two Craft CMS 5 plugins: Herald for double opt-in newsletters and campaigns, and Website 404 Redirects for logging 404s and managing 301s." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Victor+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    var _paq = window._paq = window._paq || [];
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="https://analytics.apogee.gr/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '11']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-nav">
+    <a class="nav-brand" href="index.html" aria-label="Apogee home">
+      <img src="Apogee_logo_2025_gr_2x1.png" alt="Apogee" width="280" height="140" />
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links" role="navigation" aria-label="Main">
+      <li><a class="nav-link" href="index.html">Home</a></li>
+      <li class="nav-item has-submenu">
+        <a class="nav-link" href="packages.html">Packages</a>
+        <ul class="nav-submenu">
+          <li><a class="nav-sublink" href="pagespeed-watcher.html">PageSpeed Watcher</a></li>
+          <li><a class="nav-sublink" href="apogee-wp-watcher.html">Watcher for WordPress</a></li>
+          <li><a class="nav-sublink" href="website-404-redirects.html">404 Redirects (Laravel)</a></li>
+          <li><a class="nav-sublink" href="core-web-vitals-checklists.html">CWV Checklists</a></li>
+          <li><a class="nav-sublink" href="cwv-seo-priority.html">CWV SEO priority</a></li>
+          <li><a class="nav-sublink" href="craft-herald.html">Herald (Craft CMS)</a></li>
+          <li><a class="nav-sublink" href="craft-website-404-redirects.html">404 Redirects (Craft)</a></li>
+        </ul>
+      </li>
+      <li><a class="nav-link is-active" aria-current="page" href="blog.html">Blog</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <p class="section-kicker post-date">Dec 2026</p>
+        <h1 class="h-xl">
+          <span class="accent-bar" aria-hidden="true"></span>
+          <span class="title-text">Two Craft CMS 5 plugins, open-sourced: Herald and Website 404 Redirects</span>
+        </h1>
+        <p class="post-subtitle">After rebuilding Nantia.co on Craft CMS 5, we packaged the newsletter and 404-handling tools we needed and released them under MIT: Herald, a self-hosted newsletter plugin, and Website 404 Redirects for Craft.</p>
+
+        <div class="split post-split">
+          <article class="post-article">
+          <p class="body-copy post-lede">
+            Apogee builds custom platforms and maintains long-lived client sites, and much of that work is migrations. When Nantia.co moved from a legacy WordPress shop to Craft CMS 5, two operational gaps surfaced quickly. The newsletter depended on a paid third-party Craft plugin we did not control, and a WordPress migration with over a thousand legacy redirects still produces 404s that never reach standard logs or crawl reports. We solved both as Craft plugins, used them in production, and published them under MIT.
+          </p>
+
+          <section class="post-section">
+            <p class="col-label">// Why Craft plugins</p>
+            <div class="content-panel">
+              <p class="body-copy">
+                We already publish <a class="inline-link" href="website-404-redirects.html">Website 404 Redirects for Laravel</a>, and the Craft plugin is its Craft-native counterpart — tuned to Craft's control panel, permissions, and error handler rather than a line-by-line port. Herald has no predecessor in our portfolio; it replaces a commercial plugin whose roadmap and pricing we could not influence.
+              </p>
+              <p class="body-copy">
+                Both target Craft CMS 5.0+ and PHP 8.2+, and both are deliberately small. No hosted layer, no license key, no edition limits: install the plugin, configure it in the control panel, and the data stays in your own database.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Herald — newsletter subscriptions, double opt-in and campaigns</p>
+            <div class="content-panel">
+              <p class="body-copy">
+                Herald is a self-hosted newsletter plugin for Craft CMS 5 that sends through Craft's own mailer — SMTP, Mailgun, Postmark, SES, sendmail — with no external ESP integration. Subscribers are a Craft element type with <code>pending</code>, <code>active</code>, <code>unsubscribed</code>, <code>bounced</code>, and <code>complained</code> statuses, grouped into lists by handle (a <code>newsletter</code> list is created on install).
+              </p>
+              <p class="body-copy">
+                Signup creates a <code>pending</code> subscriber and emails a single-use confirmation link, valid for 48 hours by default. Opening the link does not subscribe anyone; pressing the confirm button does. Confirmation tokens are random 32 bytes, stored hashed with SHA-256, single-use, and expiring. Every email carries a signed permanent unsubscribe link plus <code>List-Unsubscribe</code> and <code>List-Unsubscribe-Post</code> headers for RFC 8058 one-click unsubscribe.
+              </p>
+              <p class="body-copy">
+                Campaigns are composed in the control panel, test-sent, scheduled, and handed to Craft's queue in batches. Recipients are snapshotted into a send log with retry, pause, resume, and cancel, and each email is rendered per recipient with Twig using Craft's mailer.
+              </p>
+              <p class="body-copy">Drop a signup form into any Twig template:</p>
+              <pre class="code-block"><code>{{ craft.herald.signupForm('newsletter', {
+    askName: true,
+    emailLabel: 'Your email address',
+    buttonLabel: 'Subscribe',
+    consentText: 'I agree to receive the newsletter and accept the [privacy policy](/privacy-policy/).',
+    source: 'footer',
+    formId: 'footer-signup',
+}) }}</code></pre>
+              <p class="body-copy">
+                Permissions are split into <code>herald:manageSubscribers</code>, <code>herald:manageCampaigns</code>, <code>herald:sendCampaigns</code>, and <code>herald:manageSettings</code>. Signup and confirmation are rate-limited per IP (5 per minute by default), with a honeypot field and a minimum time-to-submit check. Campaign bodies render Twig, so only trusted editors should hold <code>herald:manageCampaigns</code>. Campaign and confirmation emails, the confirm page, and the unsubscribe page can each be overridden in your site's <code>templates/</code> folder.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Herald install</p>
+            <pre class="code-block"><code>composer require apogee/craft-herald
+php craft plugin/install herald
+php craft project-config/rebuild</code></pre>
+            <div class="content-panel" style="margin-top: 16px;">
+              <p class="body-copy">
+                Packagist publication is still pending, so until the package is listed, add the repository to <code>composer.json</code> and require it from there:
+              </p>
+              <pre class="code-block"><code>composer config repositories.craft-herald vcs https://github.com/Apogee-Information-Systems/craft-herald
+composer require apogee/craft-herald</code></pre>
+              <p class="body-copy" style="margin-top: 16px;">
+                Optionally set <code>HERALD_SECRET</code> (64 hex characters) in <code>.env</code> for unlimited-lifetime unsubscribe links. Without it, Herald falls back to Craft's security key, and rotating that key invalidates old unsubscribe links. <code>php craft herald/secret</code> checks and explains this.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Herald console commands</p>
+            <pre class="code-block"><code>php craft herald/import file.csv [--list=newsletter] [--status=active]
+php craft herald/export [--list=newsletter] [--status=active] [--out=file.csv]
+php craft herald/import-dispatch [--dry-run]
+php craft herald/send-test &lt;campaignId&gt; &lt;email&gt;
+php craft herald/send-scheduled
+php craft herald/prune [--days=90]
+php craft herald/secret</code></pre>
+            <p class="body-copy">
+              Scheduled campaigns need a five-minute cron entry:
+            </p>
+            <pre class="code-block"><code>*/5 * * * * cd /path/to/project &amp;&amp; php craft herald/send-scheduled &gt;&gt; /dev/null 2&gt;&amp;1</code></pre>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Website 404 Redirects for Craft</p>
+            <div class="content-panel">
+              <p class="body-copy">
+                The Craft 5 port of our Laravel <code>apogee/website-404-redirects</code> package does the same job in Craft's terms: log public 404 paths, review them in the control panel, and serve redirects from the database without deploying hard-coded maps.
+              </p>
+              <p class="body-copy">
+                A 404 in Craft throws <code>yii\web\NotFoundHttpException</code>. The plugin listens to <code>craft\web\ErrorHandler::EVENT_BEFORE_HANDLE_EXCEPTION</code>. If the requested path has an active redirect row, it responds with that redirect before the 404 is rendered (default 301, with 302/307/308 available). Otherwise, if the path matches the loggable methods and does not hit an exclude pattern, it records a hit in <code>website_404_redirects</code>: normalised path, hit count, first and last seen timestamps, and the last referer. Optionally it writes a <code>404 /path</code> warning to Craft's log. The active redirect map is cached (3600 seconds by default) and invalidated when rows change.
+              </p>
+              <p class="body-copy">
+                Craft's own <code>config/redirects.php</code> and <code>EVENT_BEFORE_REDIRECT</code> still run for paths the plugin does not handle. Requests that never reach Craft — static files, or URLs handled by <code>.htaccess</code> 301 rules — are not logged, so keep bulk and legacy redirect maps in <code>.htaccess</code> where they belong.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// In the control panel</p>
+            <div class="content-panel">
+              <p class="body-copy">
+                A <strong>404 Redirects</strong> section appears in the control panel nav with a filterable log (All / Unresolved / Redirected / Ignored), path search, hit counts, first and last seen dates, referer, redirect target, and status. Edit a row to set <code>redirectTo</code> — a site path or an allowlisted absolute URL — plus status code, ignore flag, and notes. You can also add a redirect manually without waiting for a hit. Settings live under Settings → Plugins → Website 404 Redirects, stored in project config, with an optional per-environment override in <code>config/website-404-redirects.php</code>.
+              </p>
+              <p class="body-copy">
+                One permission covers the section: <code>website404Redirects:manage</code>. The defaults are deliberately conservative: external redirects are disabled (<code>allowExternalRedirects: false</code>) until you add hosts to the allowlist, exclude patterns cover <code>admin</code>, <code>admin/*</code>, <code>actions/*</code>, <code>cpresources/*</code>, <code>cdn-cgi/*</code> and asset extensions, paths are lowercased and capped at 512 characters.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Craft 404 install and commands</p>
+            <pre class="code-block"><code>composer require apogee/craft-website-404-redirects
+php craft plugin/install website-404-redirects
+php craft project-config/rebuild</code></pre>
+            <div class="content-panel" style="margin-top: 16px;">
+              <p class="body-copy">
+                As with Herald, add the VCS repository until the package is listed on Packagist:
+              </p>
+              <pre class="code-block"><code>composer config repositories.craft-404 vcs https://github.com/Apogee-Information-Systems/craft-website-404-redirects
+composer require apogee/craft-website-404-redirects</code></pre>
+              <p class="body-copy" style="margin-top: 16px;">
+                The install migration creates <code>website_404_redirects</code> respecting Craft's table prefix; an existing table with that name is left untouched. Console commands cover bulk work:
+              </p>
+              <pre class="code-block"><code>php craft website-404-redirects/import-access-log /path/to/access_log [--dry-run]
+php craft website-404-redirects/export [--out=404s.csv]
+php craft website-404-redirects/prune [--days=90]</code></pre>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Differences from the Laravel package</p>
+            <div class="content-panel">
+              <ul class="feature-list">
+                <li>The table columns are camelCase (<code>hitCount</code>, <code>redirectTo</code>) and carry Craft's audit columns. A Laravel <code>website_404_redirects</code> table can be copied in with a one-off SQL or CSV mapping.</li>
+                <li>Middleware and exception renderables are replaced by a single Craft error-handler event listener.</li>
+                <li>The Filament resource and <code>RedirectAdminAuthorizer</code> are replaced by a Craft control panel section and the <code>website404Redirects:manage</code> permission.</li>
+                <li>The per-environment override path is <code>config/website-404-redirects.php</code>.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Built in production — Nantia.co as the first user</p>
+            <div class="content-panel">
+              <p class="body-copy">
+                Nantia.co is live on Craft CMS 5.12.6 and PHP 8.4.6. Herald replaced the paid Dispatch plugin: we imported the existing 175 subscribers, tested double opt-in, confirmation, unsubscribe and one-click unsubscribe end to end, and sent a real test campaign through Mailgun SMTP in the EU region. Scheduled campaigns and queue workers run from cron. Website 404 Redirects is active in production, logging real 404 hits into the control panel table, while the bulk legacy redirects — more than 1,000 rules — remain in <code>.htaccess</code>.
+              </p>
+              <p class="body-copy">
+                The migration itself was substantial — 127 products, 17 categories, 391 tags, 36 published blog posts, 17 pages, 8 downloads, 104 font records, around 38,400 media files (3.4 GB), and a 671-URL baseline crawl — but the plugins came out of it because two problems were general, not specific to that site.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Why MIT, and what's next</p>
+            <div class="content-panel">
+              <p class="body-copy">
+                MIT was deliberate: adopt, fork, embed in client projects, no commercial tier and no hosted dependency. Both plugins touch important operational surfaces — subscriber data, unsubscribe links, public redirects and SEO — so being able to inspect what is logged, what is excluded, and how paths are normalised matters.
+              </p>
+              <p class="body-copy">
+                Open items rather than promises: tag the first formal <code>1.0.0</code> releases with notes, publish both packages on Packagist, add bounce and complaint webhook handling to Herald (the <code>webhookKey</code> setting is reserved for it), and add screenshots and a short docs page for each plugin.
+              </p>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Quick facts</p>
+            <div class="content-panel">
+              <ul class="feature-list">
+                <li><strong>Herald</strong> — <code>apogee/craft-herald</code> · Craft CMS 5.0+ · PHP 8.2+ · Craft mailer configured · handle <code>herald</code></li>
+                <li><strong>Website 404 Redirects (Craft)</strong> — <code>apogee/craft-website-404-redirects</code> · Craft CMS 5.0+ · PHP 8.2+ · MySQL/PostgreSQL · handle <code>website-404-redirects</code></li>
+                <li><strong>Licence:</strong> MIT for both · <strong>First production use:</strong> Nantia.co newsletter and 404 handling</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="post-section">
+            <p class="col-label">// Links</p>
+            <div class="content-panel">
+              <ul class="feature-list">
+                <li><strong>Herald:</strong> <a class="inline-link" href="https://github.com/Apogee-Information-Systems/craft-herald" target="_blank" rel="noopener">Apogee-Information-Systems / craft-herald</a> · <a class="inline-link" href="craft-herald.html">package overview</a></li>
+                <li><strong>Website 404 Redirects (Craft):</strong> <a class="inline-link" href="https://github.com/Apogee-Information-Systems/craft-website-404-redirects" target="_blank" rel="noopener">Apogee-Information-Systems / craft-website-404-redirects</a> · <a class="inline-link" href="craft-website-404-redirects.html">package overview</a></li>
+                <li><strong>Laravel predecessor:</strong> <a class="inline-link" href="https://github.com/Apogee-Information-Systems/website-404-redirects" target="_blank" rel="noopener">Apogee-Information-Systems / website-404-redirects</a></li>
+                <li><strong>Production site:</strong> <a class="inline-link" href="https://www.nantia.co/" target="_blank" rel="noopener">nantia.co</a></li>
+              </ul>
+              <p class="body-copy">
+                Issues and pull requests are welcome on both repositories, especially from teams running Craft CMS behind a WordPress migration or moving off a commercial newsletter plugin.
+              </p>
+            </div>
+          </section>
+          </article>
+
+          <aside class="col-stack post-sidebar">
+            <div class="sidebar-section">
+              <p class="col-label">// Open source plugins</p>
+              <article class="pt product sidebar-product">
+                <p class="pt-idx">01</p>
+                <h3>
+                  <a class="announcement-title" href="craft-herald.html">Herald</a>
+                </h3>
+                <p class="repo-path">Apogee-Information-Systems / craft-herald</p>
+                <p>Newsletter subscriptions, double opt-in, and batched campaigns through Craft's own mailer — no external ESP.</p>
+                <div class="btn-row">
+                  <a class="btn-secondary" href="craft-herald.html">Package overview</a>
+                  <a class="btn-secondary" href="https://github.com/Apogee-Information-Systems/craft-herald" target="_blank" rel="noopener">View on GitHub</a>
+                </div>
+              </article>
+
+              <article class="pt product sidebar-product">
+                <p class="pt-idx">02</p>
+                <h3>
+                  <a class="announcement-title" href="craft-website-404-redirects.html">Website 404 Redirects</a>
+                </h3>
+                <p class="repo-path">Apogee-Information-Systems / craft-website-404-redirects</p>
+                <p>Log public 404 paths and manage 301 redirects from the Craft CMS control panel.</p>
+                <div class="btn-row">
+                  <a class="btn-secondary" href="craft-website-404-redirects.html">Package overview</a>
+                  <a class="btn-secondary" href="https://github.com/Apogee-Information-Systems/craft-website-404-redirects" target="_blank" rel="noopener">View on GitHub</a>
+                </div>
+              </article>
+            </div>
+          </aside>
+        </div>
+
+        <p class="site-foot">
+          APOGEE INFORMATION SYSTEMS ·
+          <a class="inline-link" href="https://apogee.gr/" target="_blank" rel="noopener">Greece</a> ·
+          <a class="inline-link" href="https://apogee.lu/">Luxembourg</a> ·
+          <a class="inline-link" href="https://github.com/Apogee-Information-Systems" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <script src="nav.js" defer></script>
+  <script src="copy-code.js" defer></script>
+</body>
+</html>

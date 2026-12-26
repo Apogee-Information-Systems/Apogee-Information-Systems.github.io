@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Website 404 Redirects for Craft CMS — Apogee on GitHub</title>
+  <meta name="description" content="Log public 404 paths and manage 301 redirects from the Craft CMS control panel — the Craft 5 port of our Laravel 404 package." />
+  <meta name="theme-color" content="#ff6633" />
+  <meta name="author" content="Apogee Information Systems" />
+  <link rel="canonical" href="https://apogee-information-systems.github.io/craft-website-404-redirects.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://apogee-information-systems.github.io/craft-website-404-redirects.html" />
+  <meta property="og:title" content="Website 404 Redirects for Craft CMS — Apogee on GitHub" />
+  <meta property="og:description" content="Log public 404 paths and manage 301 redirects from the Craft CMS control panel." />
+  <meta property="og:site_name" content="Apogee Information Systems" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Website 404 Redirects for Craft CMS — Apogee on GitHub" />
+  <meta name="twitter:description" content="Log public 404 paths and manage 301 redirects from the Craft CMS control panel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Victor+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    var _paq = window._paq = window._paq || [];
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u="https://analytics.apogee.gr/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '11']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-nav">
+    <a class="nav-brand" href="index.html" aria-label="Apogee home">
+      <img src="Apogee_logo_2025_gr_2x1.png" alt="Apogee" width="280" height="140" />
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links" role="navigation" aria-label="Main">
+      <li><a class="nav-link" href="index.html">Home</a></li>
+      <li class="nav-item has-submenu">
+        <a class="nav-link is-active" aria-current="page" href="packages.html">Packages</a>
+        <ul class="nav-submenu">
+          <li><a class="nav-sublink" href="pagespeed-watcher.html">PageSpeed Watcher</a></li>
+          <li><a class="nav-sublink" href="apogee-wp-watcher.html">Watcher for WordPress</a></li>
+          <li><a class="nav-sublink" href="website-404-redirects.html">404 Redirects (Laravel)</a></li>
+          <li><a class="nav-sublink" href="core-web-vitals-checklists.html">CWV Checklists</a></li>
+          <li><a class="nav-sublink" href="cwv-seo-priority.html">CWV SEO priority</a></li>
+          <li><a class="nav-sublink" href="craft-herald.html">Herald (Craft CMS)</a></li>
+          <li><a class="nav-sublink is-active" aria-current="page" href="craft-website-404-redirects.html">404 Redirects (Craft)</a></li>
+        </ul>
+      </li>
+      <li><a class="nav-link" href="blog.html">Blog</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <p class="section-kicker">// Open source plugin</p>
+        <h1 class="h-xl">
+          <span class="accent-bar" aria-hidden="true"></span>
+          <span class="title-text">Website 404 Redirects for Craft CMS</span>
+        </h1>
+        <p class="repo-path package-intro">Apogee-Information-Systems / craft-website-404-redirects</p>
+
+        <div class="split package-split">
+          <div class="package-layout">
+            <div class="content-panel">
+              <p class="body-copy">
+                Log public 404 paths and manage 301 redirects from the Craft CMS control panel. A Craft 5 port of the Laravel package <a class="inline-link" href="website-404-redirects.html">apogee/website-404-redirects</a> — log unmatched public URLs, review them in the control panel, and serve redirects from the database without deploying hard-coded maps.
+              </p>
+              <div class="page-actions">
+                <a class="btn-secondary" href="https://github.com/Apogee-Information-Systems/craft-website-404-redirects" target="_blank" rel="noopener">View on GitHub</a>
+                <a class="btn-secondary" href="website-404-redirects.html">Laravel version</a>
+              </div>
+            </div>
+
+            <div>
+              <p class="col-label">// Features</p>
+              <div class="content-panel">
+                <ul class="feature-list">
+                  <li>Log unmatched public <code>GET</code>/<code>HEAD</code> URLs into <code>website_404_redirects</code> with hit counts, first/last seen timestamps, and the last referer</li>
+                  <li>Redirect paths that have <code>redirectTo</code> set before the 404 response is rendered (default 301, supports 302/307/308)</li>
+                  <li>Control panel section to review hits, set/clear redirects, add notes, and ignore noise paths</li>
+                  <li>Optionally writes a <code>404 /path</code> warning to Craft's log for every logged hit</li>
+                  <li>Console commands: import from an Apache access log, export CSV, prune stale unresolved rows</li>
+                  <li>Host-agnostic authorization via the <code>website404Redirects:manage</code> permission</li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <p class="col-label">// How it works</p>
+              <div class="content-panel">
+                <p class="body-copy">
+                  A 404 in Craft throws <code>yii\web\NotFoundHttpException</code>. The plugin listens to <code>craft\web\ErrorHandler::EVENT_BEFORE_HANDLE_EXCEPTION</code>: if the path has an active redirect row, it responds with that redirect and ends the request; otherwise, if the path is loggable, it records the hit in the database and optionally writes a warning to Craft's log.
+                </p>
+                <p class="body-copy">
+                  Craft's own <code>config/redirects.php</code> rules and <code>EVENT_BEFORE_REDIRECT</code> still run afterwards for paths the plugin does not redirect. Requests that never reach Craft (static files, or URLs handled by <code>.htaccess</code> 301 rules) are not seen by the plugin — keep bulk/legacy <code>.htaccess</code> redirects as they are.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <p class="col-label">// Install</p>
+              <pre class="code-block"><code>composer require apogee/craft-website-404-redirects
+php craft plugin/install website-404-redirects
+php craft project-config/rebuild   # commit the generated config</code></pre>
+              <div class="content-panel" style="margin-top: 16px;">
+                <p class="body-copy">
+                  The install migration creates <code>website_404_redirects</code> (with the site's Craft table prefix, if any). If a table with that name already exists — e.g. from the Laravel package — it is left untouched.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <p class="col-label">// Console commands</p>
+              <pre class="code-block"><code># Import 404 hits from an Apache combined access log
+php craft website-404-redirects/import-access-log /path/to/access_log [--dry-run]
+
+# Export all rows as CSV
+php craft website-404-redirects/export [--out=404s.csv]
+
+# Delete unresolved, non-ignored rows last seen more than N days ago
+php craft website-404-redirects/prune [--days=90]</code></pre>
+            </div>
+
+            <div>
+              <p class="col-label">// Requirements</p>
+              <div class="content-panel">
+                <ul class="feature-list">
+                  <li>Craft CMS 5.0+ (PHP 8.2+)</li>
+                  <li>MySQL / PostgreSQL (uses Craft's <code>Db</code> and <code>ActiveRecord</code>)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-stack package-sidebar">
+            <div class="announcements-section">
+              <p class="col-label">// Blog</p>
+              <div class="announcements-panel">
+                <ul class="announcements-list">
+                  <li class="announcement-item">
+                    <p class="announcement-date">Dec 2026</p>
+                    <h3>
+                      <a class="announcement-title" href="blog-open-sourcing-craft-herald-website-404-redirects.html">Two Craft CMS 5 plugins, open-sourced: Herald and Website 404 Redirects</a>
+                    </h3>
+                    <p class="announcement-excerpt">We packaged the newsletter and 404-handling tools we needed for a WordPress-to-Craft migration and released them under MIT.</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <p class="site-foot">
+          APOGEE INFORMATION SYSTEMS ·
+          <a class="inline-link" href="https://apogee.gr/" target="_blank" rel="noopener">Greece</a> ·
+          <a class="inline-link" href="https://apogee.lu/">Luxembourg</a> ·
+          <a class="inline-link" href="https://github.com/Apogee-Information-Systems" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <script src="nav.js" defer></script>
+  <script src="copy-code.js" defer></script>
+</body>
+</html>

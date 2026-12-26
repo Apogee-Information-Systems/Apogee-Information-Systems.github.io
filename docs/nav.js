@@ -31,7 +31,7 @@
   });
 
   navLinks.addEventListener('click', function (event) {
-    if (event.target.closest('.nav-link')) {
+    if (event.target.closest('.nav-link, .nav-sublink')) {
       closeMenu();
     }
   });
